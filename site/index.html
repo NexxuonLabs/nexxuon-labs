@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEXXUON LABS — IA &amp; automatisation pour les entreprises</title>
+  <meta name="description" content="Automatisez l'ordinaire. Libérez l'extraordinaire. NEXXUON LABS identifie vos tâches chronophages et intègre des solutions d'intelligence artificielle et d'automatisation pour libérer du temps et améliorer votre performance.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Couleurs provisoires, relevées sur l'image du logo : à remplacer par les codes officiels */
+    :root {
+      --fond: #050D1C;
+      --fond-2: #071B34;
+      --carte: #0B1A30;
+      --bordure: #1A3460;
+      --accent: #2F7BFF;
+      --accent-lueur: rgba(47, 123, 255, 0.45);
+      --texte: #EAF2FF;
+      --texte-pale: #A9CBE8;
+      --titres: "Exo 2", "Segoe UI", system-ui, sans-serif;
+      --corps: "Inter", "Segoe UI", system-ui, sans-serif;
+      --largeur: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--fond);
+      color: var(--texte);
+      font-family: var(--corps);
+      font-size: 1rem;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: var(--accent); }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    .conteneur { width: min(100% - 2.5rem, var(--largeur)); margin-inline: auto; }
+    section { padding: 5.5rem 0; }
+    .provisoire { color: var(--texte-pale); font-style: italic; }
+
+    h1, h2, h3 { font-family: var(--titres); line-height: 1.15; margin: 0; }
+    h2 {
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 1rem;
+    }
+    .surtitre {
+      display: block;
+      font-family: var(--titres);
+      font-size: 0.8rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    .intro { color: var(--texte-pale); max-width: 60ch; margin: 0 0 2.5rem; }
+    .intro p { margin: 0 0 1rem; }
+    .intro p:last-child { margin-bottom: 0; }
+    .intro strong { color: var(--texte); font-weight: 600; }
+
+    /* ---------- Barre de navigation ---------- */
+    .entete {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(5, 13, 28, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--bordure);
+    }
+    .entete .conteneur { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .marque {
+      font-family: var(--titres); font-weight: 800; font-size: 1.15rem;
+      letter-spacing: 0.04em; color: var(--texte); text-decoration: none;
+    }
+    .marque span { color: var(--accent); }
+    .marque small { font-weight: 500; font-size: 0.7rem; letter-spacing: 0.4em; margin-left: 0.4rem; color: var(--texte-pale); }
+    .nav { display: flex; gap: 1.5rem; }
+    .nav a { color: var(--texte-pale); text-decoration: none; font-size: 0.9rem; }
+    .nav a:hover { color: var(--texte); }
+    @media (max-width: 760px) { .nav { display: none; } }
+
+    /* ---------- Choix de la langue ---------- */
+    .entete-droite { display: flex; align-items: center; gap: 1.5rem; }
+    .langues {
+      display: flex; gap: 0.15rem;
+      border: 1px solid var(--bordure); border-radius: 999px; padding: 0.2rem;
+    }
+    .langues button {
+      font-family: var(--titres); font-weight: 700; font-size: 0.75rem; letter-spacing: 0.08em;
+      color: var(--texte-pale); background: none; border: 0; border-radius: 999px;
+      min-width: 2.4rem; padding: 0.45rem 0.6rem; cursor: pointer;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+    .langues button:hover { color: var(--texte); }
+    .langues button[aria-pressed="true"] { background: var(--accent); color: var(--fond); }
+
+    /* ---------- Bouton principal ---------- */
+    .bouton {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--fond); /* texte sombre sur bleu : contraste ≈ 5:1 (blanc ≈ 3,9:1, insuffisant) */
+      font-family: var(--titres);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.95rem 1.8rem;
+      border-radius: 999px;
+      box-shadow: 0 0 24px var(--accent-lueur);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .bouton:hover { transform: translateY(-2px); box-shadow: 0 0 36px var(--accent-lueur); }
+
+    /* ---------- 1. Accueil ---------- */
+    .accueil {
+      position: relative;
+      min-height: calc(100vh - 64px);
+      display: grid; align-items: center;
+      overflow: hidden;
+      padding: 2rem 0 6rem;
+      background: radial-gradient(ellipse at 70% 40%, var(--fond-2) 0%, var(--fond) 70%);
+    }
+    .accueil .disposition {
+      position: relative; z-index: 1;
+      display: grid; gap: 1rem; align-items: center;
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    @media (min-width: 900px) {
+      .accueil .disposition { grid-template-columns: 1.1fr 1fr; text-align: left; }
+      .accueil .disposition .contenu { order: 1; }
+      .accueil .disposition .visuel { order: 2; }
+      .accueil p.sous-titre { margin-left: 0 !important; }
+    }
+
+    /* Sol en grille 3D défilante */
+    .sol {
+      position: absolute; left: -50%; right: -50%; bottom: -10%;
+      height: 55%;
+      perspective: 400px;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 85%);
+              mask-image: linear-gradient(to top, #000 0%, transparent 85%);
+    }
+    .sol::before {
+      content: ""; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(47,123,255,.35) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(47,123,255,.35) 1px, transparent 1px);
+      background-size: 60px 60px;
+      transform: rotateX(72deg);
+      transform-origin: bottom;
+      animation: defile 6s linear infinite;
+    }
+    @keyframes defile { to { background-position: 0 60px, 0 0; } }
+
+    /* Visuel IA : sphère neuronale + orbites */
+    .visuel {
+      position: relative;
+      width: min(88vw, 480px); aspect-ratio: 1;
+      margin-inline: auto;
+      perspective: 900px;
+    }
+    @media (max-width: 899px) { .visuel { width: min(70vw, 290px); } }
+    #cerveau { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .orbite {
+      position: absolute; inset: 6%;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 0 22px var(--accent-lueur);
+      opacity: 0.45;
+      pointer-events: none;
+      animation: orbite1 14s linear infinite;
+    }
+    .orbite.b { inset: 14%; opacity: 0.3; animation: orbite2 19s linear infinite; }
+    .orbite::after {
+      content: ""; position: absolute; top: -5px; left: 50%;
+      width: 9px; height: 9px; border-radius: 50%;
+      background: #fff; box-shadow: 0 0 12px 3px var(--accent);
+    }
+    @keyframes orbite1 { from { transform: rotateX(72deg) rotateY(12deg) rotateZ(0); } to { transform: rotateX(72deg) rotateY(12deg) rotateZ(360deg); } }
+    @keyframes orbite2 { from { transform: rotateX(62deg) rotateY(-28deg) rotateZ(360deg); } to { transform: rotateX(62deg) rotateY(-28deg) rotateZ(0); } }
+    /* Androïde au premier plan (devant la sphère et les orbites, sous la ligne de scan) */
+    .orbite { z-index: 0; }
+    .androide {
+      position: absolute; inset: 0; z-index: 1;
+      display: flex; justify-content: center; align-items: flex-end;
+      perspective: 900px; pointer-events: none;
+    }
+    .androide-corps {
+      position: relative; height: 100%; aspect-ratio: 362 / 487;
+      transform-style: preserve-3d;
+      transform: rotateY(var(--and-ry, 0deg)) rotateX(var(--and-rx, 0deg));
+      transition: transform 0.4s ease-out;
+      animation: androide-flotte 7s ease-in-out infinite;
+    }
+    @keyframes androide-flotte {
+      0%, 100% { translate: 0 1%; rotate: y -2deg; }
+      50%      { translate: 0 -1.5%; rotate: y 2deg; }
+    }
+    .androide-torse {
+      position: absolute; left: -11%; right: -11%; top: 66%; height: 45%;
+      border-radius: 45% 45% 12% 12% / 27% 27% 18% 18%;
+      background: radial-gradient(ellipse at 50% 15%, rgba(215, 238, 242, 0.27) 0%, rgba(107, 159, 184, 0.24) 12%, rgba(23, 61, 91, 0.4) 40%, transparent 71%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 40%, transparent 93%);
+              mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 40%, transparent 93%);
+      filter: blur(15px);
+    }
+    .androide-photo {
+      position: absolute; inset: 0; width: 100%; height: 100%; max-width: none;
+      object-fit: contain;
+      filter: contrast(1.03) saturate(1.07) drop-shadow(0 0 24px rgba(47, 123, 255, 0.12));
+      transform: translateZ(18px);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 74%, transparent 100%);
+              mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 74%, transparent 100%);
+    }
+    .androide-oeil {
+      position: absolute; left: 54%; top: 35%; width: 10%; height: 5%;
+      border-radius: 50%;
+      box-shadow: 0 0 25px 8px var(--accent-lueur);
+      filter: blur(9px); opacity: 0.5;
+      transform: translateZ(20px);
+      animation: androide-oeil 5s ease-in-out infinite;
+    }
+    @keyframes androide-oeil { 50% { opacity: 0.85; box-shadow: 0 0 30px 12px var(--accent-lueur); } }
+    .androide-reflet {
+      position: absolute; inset: 0;
+      background: linear-gradient(115deg, transparent 30%, rgba(100, 189, 255, 0.05) 48%, transparent 63%);
+      -webkit-mask-image: radial-gradient(ellipse at 59% 43%, #000, transparent 63%);
+              mask-image: radial-gradient(ellipse at 59% 43%, #000, transparent 63%);
+      transform: translateZ(20px);
+      animation: androide-reflet 8s ease-in-out infinite;
+    }
+    @keyframes androide-reflet { 50% { opacity: 0.3; } }
+
+    /* Ligne de scan façon robot */
+    .scan {
+      position: absolute; left: 12%; right: 12%; height: 2px; top: 20%; z-index: 2;
+      background: linear-gradient(90deg, transparent, rgba(129,190,228,.9), transparent);
+      box-shadow: 0 0 14px var(--accent);
+      opacity: .7;
+      animation: scan 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes scan { 0%,100% { top: 22%; opacity: 0; } 15%,85% { opacity: .7; } 50% { top: 76%; } }
+
+    .accueil .contenu { position: relative; padding: 1rem 0 2rem; }
+    .logo-texte {
+      font-family: var(--titres); font-weight: 800;
+      font-size: clamp(2.4rem, 9vw, 4.5rem);
+      letter-spacing: 0.04em; line-height: 1;
+      margin-bottom: 2.5rem;
+    }
+    .logo-texte span { color: var(--accent); text-shadow: 0 0 18px var(--accent-lueur); }
+    .accueil h1 {
+      font-size: clamp(1.7rem, 5vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+    .accueil h1 em { font-style: normal; color: var(--accent); }
+    .accueil p.sous-titre {
+      max-width: 58ch; margin: 0 auto 2.5rem;
+      color: var(--texte-pale); font-size: 1.05rem;
+    }
+
+    /* ---------- 2. Services ---------- */
+    .grille { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .grille { perspective: 1000px; }
+    .carte {
+      position: relative; overflow: hidden;
+      background: var(--carte);
+      border: 1px solid var(--bordure);
+      border-radius: 18px;
+      padding: 2rem 1.75rem;
+      transform-style: preserve-3d;
+      transition: border-color 0.25s ease, transform 0.15s ease-out, box-shadow 0.25s ease;
+    }
+    .carte:hover { border-color: var(--accent); box-shadow: 0 18px 40px rgba(0,0,0,.45), 0 0 24px rgba(47,123,255,.18); }
+    /* reflet lumineux qui suit la souris */
+    .carte::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgba(47,123,255,.18), transparent 55%);
+      opacity: 0; transition: opacity .25s ease;
+    }
+    .carte:hover::before { opacity: 1; }
+    .carte svg { width: 44px; height: 44px; color: var(--accent); margin-bottom: 1.25rem; transform: translateZ(30px); filter: drop-shadow(0 0 8px var(--accent-lueur)); }
+    .carte h3, .carte p { transform: translateZ(18px); }
+    .carte h3 { font-size: 1.2rem; margin-bottom: 0.6rem; }
+    .carte p { margin: 0; color: var(--texte-pale); }
+
+    /* ---------- 3. À propos ---------- */
+    .apropos { background: var(--fond-2); }
+    .apropos .colonnes { display: grid; gap: 3rem; grid-template-columns: 1fr; }
+    @media (min-width: 860px) { .apropos .colonnes { grid-template-columns: 1.4fr 1fr; align-items: start; } }
+    .apropos p { color: var(--texte-pale); margin: 0 0 1rem; }
+    .apropos p strong { color: var(--texte); font-weight: 600; }
+    .complement {
+      background: var(--carte); border-left: 3px solid var(--accent);
+      border-radius: 10px; padding: 1.5rem;
+    }
+    .complement p:last-child { margin-bottom: 0; }
+
+    /* ---------- 4. Preuves ---------- */
+    .preuve {
+      background: var(--carte); border: 1px dashed var(--bordure);
+      border-radius: 18px; padding: 2rem 1.75rem; text-align: center;
+    }
+    .preuve h3 { font-size: 1.05rem; margin-bottom: 0.5rem; letter-spacing: 0.04em; }
+    /* Carte dont le contenu est fourni : bordure pleine, lecture alignée à gauche */
+    .preuve.remplie { border-style: solid; text-align: left; }
+    /* Preuves : les deux cartes courtes côte à côte, la carte Expertises sur toute la largeur en dessous */
+    #preuves .grille { grid-template-columns: 1fr; }
+    @media (min-width: 600px) { #preuves .grille { grid-template-columns: repeat(2, 1fr); } }
+    .preuve.remplie { grid-column: 1 / -1; }
+    .preuve.remplie .qualifs { gap: 1.25rem 2rem; }
+    @media (min-width: 600px) { .preuve.remplie .qualifs { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 900px) { .preuve.remplie .qualifs { grid-template-columns: repeat(3, 1fr); } }
+    .preuve.remplie h3 { margin-bottom: 1.25rem; }
+    .qualifs { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+    .qualifs li { padding-left: 0.9rem; border-left: 2px solid var(--accent); }
+    .qualifs strong { display: block; color: var(--texte); font-weight: 600; line-height: 1.35; margin-bottom: 0.2rem; }
+    .qualifs span { color: var(--texte-pale); font-size: 0.95rem; }
+
+    /* ---------- 5. Contact ---------- */
+    .contact { background: var(--fond-2); text-align: center; }
+    .contact .intro { margin-inline: auto; }
+    .fiche-contact {
+      max-width: 620px; margin: 0 auto 2.5rem;
+      background: var(--carte); border: 1px solid var(--bordure);
+      border-radius: 18px; padding: 2rem 1.75rem;
+    }
+    .fiche-contact .nom { font-family: var(--titres); font-size: 1.3rem; font-weight: 700; margin: 0; }
+    .fiche-contact .role { color: var(--texte-pale); margin: 0.25rem 0 1.5rem; }
+    .coordonnees { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+    .coordonnees li { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
+    .coordonnees b { color: var(--texte-pale); font-weight: 500; }
+    .coordonnees a { color: var(--texte); word-break: break-all; }
+
+    /* ---------- 6. Pied de page ---------- */
+    footer { border-top: 1px solid var(--bordure); padding: 3rem 0 2rem; }
+    footer .conteneur { display: grid; gap: 1.75rem; justify-items: center; text-align: center; }
+    .reseaux-bloc { display: grid; gap: 0.75rem; justify-items: center; }
+    .reseaux { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+    .reseaux a, .reseaux span {
+      display: flex; align-items: center; gap: 0.5rem;
+      color: var(--texte-pale); text-decoration: none; font-size: 0.9rem;
+      border: 1px solid var(--bordure); border-radius: 999px; padding: 0.5rem 1rem;
+    }
+    .reseaux a:hover { color: var(--texte); border-color: var(--accent); }
+    .reseaux svg { width: 18px; height: 18px; }
+    .mentions { color: var(--texte-pale); font-size: 0.85rem; margin: 0; }
+
+    /* Animations coupées si le visiteur le demande */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .sol::before, .orbite, .orbite.b { animation: none; }
+      .orbite { transform: rotateX(72deg) rotateY(12deg); }
+      .orbite.b { transform: rotateX(62deg) rotateY(-28deg); }
+      .scan { display: none; }
+      .androide-corps, .androide-oeil, .androide-reflet { animation: none; transition: none; }
+      .bouton, .carte { transition: none; }
+    }
+    @media (max-width: 600px) { section { padding: 4rem 0; } }
+  </style>
+</head>
+<body>
+
+  <header class="entete">
+    <div class="conteneur">
+      <a class="marque" href="#accueil">NE<span>XX</span>UON<small>LABS</small></a>
+      <div class="entete-droite">
+        <nav class="nav" aria-label="Navigation principale" data-i18n-aria="nav.label">
+          <a href="#services" data-i18n="nav.services">Services</a>
+          <a href="#apropos" data-i18n="nav.apropos">À propos</a>
+          <a href="#preuves" data-i18n="nav.preuves">Preuves</a>
+          <a href="#contact" data-i18n="nav.contact">Contact</a>
+        </nav>
+        <div class="langues" role="group" aria-label="Langue · Sprache · Language">
+          <button type="button" data-lang="fr" lang="fr" aria-pressed="true" title="Français">FR</button>
+          <button type="button" data-lang="de" lang="de" aria-pressed="false" title="Deutsch">DE</button>
+          <button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1 · Accueil -->
+    <section class="accueil" id="accueil">
+      <div class="sol" aria-hidden="true"></div>
+      <div class="conteneur disposition">
+      <div class="visuel" aria-hidden="true">
+        <canvas id="cerveau"></canvas>
+        <div class="orbite"></div>
+        <div class="orbite b"></div>
+        <!-- Androïde (animation fournie par le client) : au premier plan, la sphère de neurones devient son halo -->
+        <div class="androide">
+          <div class="androide-corps">
+            <div class="androide-torse"></div>
+            <img class="androide-photo" src="images/androide.png" width="362" height="487" alt="">
+            <div class="androide-oeil"></div>
+            <div class="androide-reflet"></div>
+          </div>
+        </div>
+        <div class="scan"></div>
+      </div>
+      <div class="contenu">
+        <!-- [Logo officiel en PNG transparent ou SVG à intégrer à la place de ce texte] -->
+        <div class="logo-texte" aria-label="NEXXUON">NE<span>XX</span>UON</div>
+        <h1 data-i18n="accueil.titre">Automatisez l'ordinaire.<br><em>Libérez l'extraordinaire.</em></h1>
+        <p class="sous-titre" data-i18n="accueil.soustitre">Nous identifions vos tâches chronophages et intégrons des solutions d'intelligence artificielle et d'automatisation pour libérer du temps et améliorer votre performance.</p>
+        <a class="bouton" href="#contact" data-i18n="bouton.devis">Demander un devis</a>
+      </div>
+      </div>
+    </section>
+
+    <!-- 2 · Services -->
+    <section id="services">
+      <div class="conteneur">
+        <span class="surtitre" data-i18n="nav.services">Services</span>
+        <h2 data-i18n="services.titre">Ce que nous faisons pour vous</h2>
+        <p class="intro" data-i18n="services.intro">Aider les entreprises à gagner du temps et à simplifier leur quotidien.</p>
+        <div class="grille">
+          <article class="carte">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <h3 data-i18n="s1.titre">Tâches et e-mails automatisés</h3>
+            <p data-i18n="s1.texte">Automatiser certaines tâches administratives et les e-mails.</p>
+          </article>
+          <article class="carte">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            <h3 data-i18n="s2.titre">Présence en ligne</h3>
+            <p data-i18n="s2.texte">Créer ou améliorer votre présence en ligne.</p>
+          </article>
+          <article class="carte">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+            <h3 data-i18n="s3.titre">Outils sur mesure</h3>
+            <p data-i18n="s3.texte">Mettre en place des outils et des automatisations adaptés à vos besoins.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · À propos -->
+    <section class="apropos" id="apropos">
+      <div class="conteneur colonnes">
+        <div>
+          <span class="surtitre" data-i18n="nav.apropos">À propos</span>
+          <h2 data-i18n="apropos.titre">Notre histoire</h2>
+          <div data-i18n="apropos.texte">
+          <p><strong>NEXXUON LABS est née d'une conviction simple : la technologie doit libérer le potentiel humain, pas le remplacer.</strong></p>
+          <p>Je suis Frédéric Botzung, fondateur de NEXXUON LABS, consultant en intelligence artificielle et spécialisé dans la transformation digitale des entreprises.</p>
+          <p>Fort de plus de 20 années d'expérience au sein d'un leader mondial des technologies d'automatisation industrielle en Allemagne, dont plusieurs années dans le management d'équipes, j'ai développé une connaissance concrète des réalités du terrain, des enjeux de productivité et des défis organisationnels auxquels les entreprises sont confrontées.</p>
+          <p>Au fil de mon parcours, j'ai constaté combien les tâches répétitives, les processus complexes et les pertes de temps peuvent freiner la performance des équipes.</p>
+          <p>C'est de cette expérience qu'est née NEXXUON LABS : avec l'ambition de rendre l'intelligence artificielle accessible, compréhensible et véritablement utile aux entreprises, quelle que soit leur taille.</p>
+          <p><strong>Notre mission : analyser vos méthodes de travail, identifier les tâches chronophages et vous accompagner dans l'intégration de solutions intelligentes et automatisées, adaptées à vos besoins réels.</strong></p>
+          <p>Parce que l'avenir de votre entreprise ne devrait pas être freiné par les tâches d'hier.</p>
+          </div>
+        </div>
+        <aside class="complement" aria-label="Notre approche" data-i18n-aria="apropos.approche" data-i18n="apropos.complement">
+          <p><strong>L'humain au cœur de l'innovation. L'intelligence artificielle au service de la performance.</strong></p>
+          <p>Chez NEXXUON LABS, nous croyons que chaque minute gagnée sur une tâche répétitive est une opportunité supplémentaire de créer, d'innover et de développer son activité.</p>
+          <p>Notre approche repose sur trois piliers : <strong>écouter, comprendre et transformer.</strong></p>
+          <p>Pas de technologie superflue, pas de solutions compliquées : uniquement des outils pertinents, adaptés à votre entreprise et pensés pour produire des résultats concrets.</p>
+          <p><strong>NEXXUON LABS — Automatisez l'ordinaire. Libérez l'extraordinaire.</strong></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4 · Preuves -->
+    <section id="preuves">
+      <div class="conteneur">
+        <span class="surtitre" data-i18n="nav.preuves">Preuves</span>
+        <h2 data-i18n="preuves.titre">20 ans d'expérience terrain. Une vision tournée vers l'avenir.</h2>
+        <div class="intro" data-i18n="preuves.intro">
+          <p><strong>L'innovation prend tout son sens lorsqu'elle s'appuie sur l'expérience.</strong></p>
+          <p>NEXXUON LABS s'appuie sur plus de 20 années d'expérience dans l'industrie, au sein d'un leader mondial des technologies d'automatisation, et sur une solide pratique du management et de l'optimisation des processus.</p>
+          <p>Cette expertise du terrain, associée à une approche moderne de l'intelligence artificielle, nous permet d'aborder les problématiques des entreprises avec pragmatisme : comprendre leurs besoins, identifier les tâches chronophages et proposer des solutions d'automatisation adaptées à leur réalité.</p>
+          <p><strong>Notre ambition : transformer les contraintes du quotidien en opportunités de performance et de croissance.</strong></p>
+        </div>
+        <div class="grille">
+          <div class="preuve"><h3 data-i18n="avis.titre">Avis clients</h3><p class="provisoire" data-i18n="avis.texte">[Témoignages clients à venir]</p></div>
+          <div class="preuve"><h3 data-i18n="chiffres.titre">Chiffres clés</h3><p class="provisoire" data-i18n="chiffres.texte">[Chiffres à définir]</p></div>
+          <div class="preuve remplie">
+            <h3 data-i18n="qualifs.titre">Nos expertises et qualifications</h3>
+            <ul class="qualifs" data-i18n="qualifs.liste">
+              <li><strong>20+ ans d'expérience industrielle</strong><span>Management d'équipes, organisation et optimisation des processus.</span></li>
+              <li><strong>Certification en intelligence artificielle — Studeria</strong><span>Formation spécialisée en conseil, déploiement de solutions IA et automatisation.</span></li>
+              <li><strong>Expertise franco-allemande</strong><span>Accompagnement bilingue français-allemand.</span></li>
+              <li><strong>Audit &amp; Transformation Digitale</strong><span>Analyse des processus, identification des opportunités d'automatisation et accompagnement stratégique.</span></li>
+              <li><strong>IA &amp; Automatisation intelligente</strong><span>Intégration de solutions adaptées aux enjeux opérationnels des TPE et PME.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · Contact -->
+    <section class="contact" id="contact">
+      <div class="conteneur">
+        <span class="surtitre" data-i18n="nav.contact">Contact</span>
+        <h2 data-i18n="contact.titre">Parlons de votre projet</h2>
+        <p class="intro" data-i18n="contact.intro">Écrivez-nous pour une demande de devis ou de renseignements.</p>
+        <div class="fiche-contact">
+          <p class="nom">Frédéric Botzung</p>
+          <p class="role" data-i18n="contact.role">Fondateur | Consultant en IA &amp; Expert en Transformation Digitale</p>
+          <ul class="coordonnees">
+            <li><b data-i18n="contact.email">E-mail :</b> <a href="mailto:nexxuonlabs@hotmail.com">nexxuonlabs@hotmail.com</a></li>
+            <li><b data-i18n="contact.tel">Téléphone :</b> <a href="tel:+33767685664">07.67.68.56.64</a></li>
+          </ul>
+        </div>
+        <a class="bouton" id="bouton-devis" href="mailto:nexxuonlabs@hotmail.com?subject=Demande%20de%20devis" data-i18n="bouton.devis">Demander un devis</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6 · Pied de page -->
+  <footer>
+    <div class="conteneur">
+      <a class="marque" href="#accueil">NE<span>XX</span>UON<small>LABS</small></a>
+      <!-- Réseaux : remplacer chaque <span> par un <a href="…" target="_blank" rel="noopener"> quand les liens seront fournis -->
+      <div class="reseaux-bloc">
+        <ul class="reseaux" aria-label="Réseaux sociaux" data-i18n-aria="reseaux.label">
+          <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>Instagram</span></li>
+          <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 0 5 2.2 5 5v3l2 .5-1.5 1.5c.5 1.5 2 2.5 3 3-1 .8-2.5.5-3 1.5-.3.7-1.5.5-2.5.8-.8.3-1.5 1.7-3 1.7s-2.2-1.4-3-1.7c-1-.3-2.2-.1-2.5-.8-.5-1-2-.7-3-1.5 1-.5 2.5-1.5 3-3L4 11.5 6 11V8c0-2.8 2-5 6-5z"/></svg>Snapchat</span></li>
+          <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg>WhatsApp</span></li>
+          <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.5 2.5 4.5 5 4.5"/></svg>TikTok</span></li>
+          <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v3.5h2V21h3.5v-7.5H15l.5-3.5h-3V7.5c0-.6.4-1 1-1H15z"/></svg>Facebook</span></li>
+        </ul>
+        <p class="mentions provisoire" data-i18n="reseaux.note">[Liens des comptes et numéro WhatsApp à définir]</p>
+      </div>
+      <p class="mentions" data-i18n="mentions">© 2026 NEXXUON LABS · <span class="provisoire">[Mentions légales à définir]</span> · <span class="provisoire">[Politique de confidentialité à définir]</span></p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ---------- Sphère neuronale 3D (accueil) ---------- */
+    var canvas = document.getElementById('cerveau');
+    var ctx = canvas.getContext('2d');
+    var N = 130, points = [], liens = [], impulsions = [];
+    var w, h, r, dpr;
+    var CY = 0.40; // centre de la sphère placé à hauteur de la tête de l'androïde
+    var angleY = 0, angleX = -0.35, cibleX = 0, cibleY = 0, decalX = 0, decalY = 0;
+
+    // points répartis régulièrement sur une sphère
+    var or = Math.PI * (3 - Math.sqrt(5));
+    for (var i = 0; i < N; i++) {
+      var y = 1 - (i / (N - 1)) * 2, rad = Math.sqrt(1 - y * y), t = or * i;
+      points.push({ x: Math.cos(t) * rad, y: y, z: Math.sin(t) * rad });
+    }
+    // liens entre voisins proches (fixes, car la rotation conserve les distances)
+    for (var a = 0; a < N; a++) for (var b = a + 1; b < N; b++) {
+      var dx = points[a].x - points[b].x, dy = points[a].y - points[b].y, dz = points[a].z - points[b].z;
+      if (dx * dx + dy * dy + dz * dz < 0.12) liens.push([a, b]);
+    }
+
+    function taille() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var rect = canvas.getBoundingClientRect();
+      w = rect.width; h = rect.height;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      r = Math.min(w, h) * 0.40; // assez grande pour dépasser autour de la tête de l'androïde
+    }
+
+    function projeter(p) {
+      var cy = Math.cos(angleY + decalX), sy = Math.sin(angleY + decalX);
+      var cx = Math.cos(angleX + decalY), sx = Math.sin(angleX + decalY);
+      var x = p.x * cy - p.z * sy, z = p.x * sy + p.z * cy;
+      var y = p.y * cx - z * sx; z = p.y * sx + z * cx;
+      var f = 2.6 / (2.6 + z);
+      return { x: w / 2 + x * r * f, y: h * CY + y * r * f, z: z, f: f };
+    }
+
+    function dessiner() {
+      ctx.clearRect(0, 0, w, h);
+      // cœur lumineux (le « noyau » de l'IA)
+      var pulsation = calme ? 1 : 0.85 + Math.sin(Date.now() / 600) * 0.15;
+      var g = ctx.createRadialGradient(w / 2, h * CY, 0, w / 2, h * CY, r * 0.75 * pulsation);
+      g.addColorStop(0, 'rgba(160,205,255,0.55)');
+      g.addColorStop(0.35, 'rgba(47,123,255,0.25)');
+      g.addColorStop(1, 'rgba(47,123,255,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(w / 2, h * CY, r, 0, Math.PI * 2); ctx.fill();
+
+      var proj = points.map(projeter);
+      // liens
+      ctx.lineWidth = 1;
+      for (var k = 0; k < liens.length; k++) {
+        var p1 = proj[liens[k][0]], p2 = proj[liens[k][1]];
+        var prof = (2 - (p1.z + p2.z)) / 4; // 0 (fond) à 1 (devant)
+        ctx.strokeStyle = 'rgba(47,123,255,' + (0.08 + prof * 0.45).toFixed(3) + ')';
+        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+      }
+      // nœuds
+      for (var n = 0; n < proj.length; n++) {
+        var p = proj[n], pr = (1 - p.z) / 2;
+        ctx.fillStyle = 'rgba(200,225,255,' + (0.25 + pr * 0.75).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(p.x, p.y, 0.8 + pr * 1.9, 0, Math.PI * 2); ctx.fill();
+      }
+      // impulsions qui circulent dans le réseau
+      for (var m = impulsions.length - 1; m >= 0; m--) {
+        var im = impulsions[m], l = liens[im.l];
+        var A = proj[l[0]], B = proj[l[1]];
+        var x = A.x + (B.x - A.x) * im.t, yy = A.y + (B.y - A.y) * im.t;
+        ctx.fillStyle = '#fff';
+        ctx.shadowColor = '#2F7BFF'; ctx.shadowBlur = 12;
+        ctx.beginPath(); ctx.arc(x, yy, 2.2, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowBlur = 0;
+        im.t += 0.025;
+        if (im.t >= 1) impulsions.splice(m, 1);
+      }
+    }
+
+    function boucle() {
+      angleY += 0.0035;
+      decalX += (cibleX - decalX) * 0.05;
+      decalY += (cibleY - decalY) * 0.05;
+      if (impulsions.length < 14 && Math.random() < 0.25) impulsions.push({ l: Math.floor(Math.random() * liens.length), t: 0 });
+      dessiner();
+      if (visible) requestAnimationFrame(boucle);
+    }
+
+    taille();
+    window.addEventListener('resize', function () { taille(); if (calme) dessiner(); });
+
+    var visible = true;
+    if (calme) {
+      dessiner();
+    } else {
+      // la sphère suit légèrement la souris
+      var androide = document.querySelector('.androide-corps');
+      window.addEventListener('pointermove', function (e) {
+        var px = e.clientX / window.innerWidth - 0.5, py = e.clientY / window.innerHeight - 0.5;
+        cibleX = px * 0.6;
+        cibleY = py * 0.4;
+        // l'androïde tourne légèrement la tête vers la souris
+        if (androide) {
+          androide.style.setProperty('--and-ry', (px * 7).toFixed(2) + 'deg');
+          androide.style.setProperty('--and-rx', (-py * 4).toFixed(2) + 'deg');
+        }
+      });
+      // pause quand l'accueil n'est plus à l'écran (économie de batterie)
+      new IntersectionObserver(function (entrees) {
+        var etait = visible; visible = entrees[0].isIntersecting;
+        if (visible && !etait) requestAnimationFrame(boucle);
+      }).observe(canvas);
+      requestAnimationFrame(boucle);
+    }
+
+    /* ---------- Relief 3D des cartes au survol ---------- */
+    if (!calme && window.matchMedia('(pointer: fine)').matches) {
+      document.querySelectorAll('.carte').forEach(function (carte) {
+        carte.addEventListener('pointermove', function (e) {
+          var b = carte.getBoundingClientRect();
+          var px = (e.clientX - b.left) / b.width, py = (e.clientY - b.top) / b.height;
+          carte.style.transform = 'rotateY(' + ((px - 0.5) * 14) + 'deg) rotateX(' + ((0.5 - py) * 14) + 'deg) translateZ(6px)';
+          carte.style.setProperty('--mx', (px * 100) + '%');
+          carte.style.setProperty('--my', (py * 100) + '%');
+        });
+        carte.addEventListener('pointerleave', function () { carte.style.transform = ''; });
+      });
+    }
+  })();
+  </script>
+
+  <script>
+  /* ---------- Choix de la langue : français (texte de référence dans la page), allemand, anglais ---------- */
+  (function () {
+    var EMAIL = 'nexxuonlabs@hotmail.com';
+
+    var TEXTES = {
+      de: {
+        'meta.titre': 'NEXXUON LABS — KI & Automatisierung für Unternehmen',
+        'meta.description': "Automatisieren Sie das Gewöhnliche. Entfesseln Sie das Außergewöhnliche. NEXXUON LABS identifiziert Ihre zeitraubenden Aufgaben und integriert Lösungen für künstliche Intelligenz und Automatisierung, damit Sie Zeit gewinnen und Ihre Leistung steigern.",
+        'mail.sujet': 'Angebotsanfrage',
+
+        'nav.label': 'Hauptnavigation',
+        'nav.services': 'Leistungen',
+        'nav.apropos': 'Über uns',
+        'nav.preuves': 'Referenzen',
+        'nav.contact': 'Kontakt',
+
+        'accueil.titre': 'Automatisieren Sie das Gewöhnliche.<br><em>Entfesseln Sie das Außergewöhnliche.</em>',
+        'accueil.soustitre': 'Wir identifizieren Ihre zeitraubenden Aufgaben und integrieren Lösungen für künstliche Intelligenz und Automatisierung, damit Sie Zeit gewinnen und Ihre Leistung steigern.',
+        'bouton.devis': 'Angebot anfordern',
+
+        'services.titre': 'Was wir für Sie tun',
+        'services.intro': 'Unternehmen helfen, Zeit zu gewinnen und ihren Alltag zu vereinfachen.',
+        's1.titre': 'Automatisierte Aufgaben und E-Mails',
+        's1.texte': 'Bestimmte Verwaltungsaufgaben und E-Mails automatisieren.',
+        's2.titre': 'Online-Präsenz',
+        's2.texte': 'Ihre Online-Präsenz aufbauen oder verbessern.',
+        's3.titre': 'Maßgeschneiderte Tools',
+        's3.texte': 'Tools und Automatisierungen einrichten, die auf Ihre Bedürfnisse zugeschnitten sind.',
+
+        'apropos.titre': 'Unsere Geschichte',
+        'apropos.texte':
+          '<p><strong>NEXXUON LABS entstand aus einer einfachen Überzeugung: Technologie soll das menschliche Potenzial freisetzen, nicht ersetzen.</strong></p>' +
+          '<p>Ich bin Frédéric Botzung, Gründer von NEXXUON LABS, Berater für künstliche Intelligenz und spezialisiert auf die digitale Transformation von Unternehmen.</p>' +
+          '<p>Mit mehr als 20 Jahren Erfahrung bei einem weltweit führenden Anbieter von Technologien für die industrielle Automatisierung in Deutschland, davon mehrere Jahre in der Teamführung, habe ich ein konkretes Verständnis für die Realität vor Ort, für Fragen der Produktivität und für die organisatorischen Herausforderungen entwickelt, denen Unternehmen gegenüberstehen.</p>' +
+          '<p>Im Laufe meiner Laufbahn habe ich festgestellt, wie sehr repetitive Aufgaben, komplexe Prozesse und Zeitverluste die Leistung von Teams bremsen können.</p>' +
+          '<p>Aus dieser Erfahrung ist NEXXUON LABS entstanden: mit dem Anspruch, künstliche Intelligenz für Unternehmen jeder Größe zugänglich, verständlich und wirklich nützlich zu machen.</p>' +
+          '<p><strong>Unsere Mission: Ihre Arbeitsweisen analysieren, zeitraubende Aufgaben identifizieren und Sie bei der Integration intelligenter, automatisierter Lösungen begleiten, die auf Ihren tatsächlichen Bedarf zugeschnitten sind.</strong></p>' +
+          '<p>Denn die Zukunft Ihres Unternehmens sollte nicht von den Aufgaben von gestern gebremst werden.</p>',
+        'apropos.approche': 'Unser Ansatz',
+        'apropos.complement':
+          '<p><strong>Der Mensch im Mittelpunkt der Innovation. Künstliche Intelligenz im Dienst der Leistung.</strong></p>' +
+          '<p>Bei NEXXUON LABS sind wir überzeugt, dass jede Minute, die bei einer repetitiven Aufgabe gewonnen wird, eine zusätzliche Chance ist, kreativ zu sein, zu innovieren und das eigene Geschäft weiterzuentwickeln.</p>' +
+          '<p>Unser Ansatz beruht auf drei Säulen: <strong>zuhören, verstehen und transformieren.</strong></p>' +
+          '<p>Keine überflüssige Technologie, keine komplizierten Lösungen: nur relevante Tools, die zu Ihrem Unternehmen passen und auf konkrete Ergebnisse ausgelegt sind.</p>' +
+          '<p><strong>NEXXUON LABS — Automatisieren Sie das Gewöhnliche. Entfesseln Sie das Außergewöhnliche.</strong></p>',
+
+        'preuves.titre': '20 Jahre Praxiserfahrung. Eine Vision mit Blick auf die Zukunft.',
+        'preuves.intro':
+          '<p><strong>Innovation entfaltet ihren vollen Sinn, wenn sie auf Erfahrung aufbaut.</strong></p>' +
+          '<p>NEXXUON LABS stützt sich auf mehr als 20 Jahre Erfahrung in der Industrie bei einem weltweit führenden Anbieter von Automatisierungstechnologien sowie auf fundierte Praxis in Führung und Prozessoptimierung.</p>' +
+          '<p>Diese Praxiserfahrung, verbunden mit einem modernen Ansatz der künstlichen Intelligenz, ermöglicht es uns, die Herausforderungen von Unternehmen pragmatisch anzugehen: ihre Bedürfnisse verstehen, zeitraubende Aufgaben identifizieren und Automatisierungslösungen vorschlagen, die zu ihrer Realität passen.</p>' +
+          '<p><strong>Unser Anspruch: die Zwänge des Alltags in Chancen für Leistung und Wachstum verwandeln.</strong></p>',
+        'avis.titre': 'Kundenstimmen',
+        'avis.texte': '[Kundenstimmen folgen]',
+        'chiffres.titre': 'Kennzahlen',
+        'chiffres.texte': '[Zahlen noch festzulegen]',
+        'qualifs.titre': 'Unsere Kompetenzen und Qualifikationen',
+        'qualifs.liste':
+          '<li><strong>20+ Jahre Industrieerfahrung</strong><span>Teamführung, Organisation und Prozessoptimierung.</span></li>' +
+          '<li><strong>Zertifizierung in künstlicher Intelligenz — Studeria</strong><span>Spezialisierte Ausbildung in Beratung, Einführung von KI-Lösungen und Automatisierung.</span></li>' +
+          '<li><strong>Deutsch-französische Expertise</strong><span>Zweisprachige Begleitung auf Französisch und Deutsch.</span></li>' +
+          '<li><strong>Audit &amp; Digitale Transformation</strong><span>Prozessanalyse, Identifizierung von Automatisierungspotenzialen und strategische Begleitung.</span></li>' +
+          '<li><strong>KI &amp; intelligente Automatisierung</strong><span>Integration von Lösungen, die auf die operativen Herausforderungen kleiner und mittlerer Unternehmen zugeschnitten sind.</span></li>',
+
+        'contact.titre': 'Sprechen wir über Ihr Projekt',
+        'contact.intro': 'Schreiben Sie uns für ein Angebot oder weitere Informationen.',
+        'contact.role': 'Gründer | KI-Berater &amp; Experte für digitale Transformation',
+        'contact.email': 'E-Mail:',
+        'contact.tel': 'Telefon:',
+
+        'reseaux.label': 'Soziale Netzwerke',
+        'reseaux.note': '[Links zu den Konten und WhatsApp-Nummer folgen]',
+        'mentions': '© 2026 NEXXUON LABS · <span class="provisoire">[Impressum folgt]</span> · <span class="provisoire">[Datenschutzerklärung folgt]</span>'
+      },
+
+      en: {
+        'meta.titre': 'NEXXUON LABS — AI & automation for businesses',
+        'meta.description': 'Automate the ordinary. Unleash the extraordinary. NEXXUON LABS identifies your time-consuming tasks and integrates artificial intelligence and automation solutions to free up your time and improve your performance.',
+        'mail.sujet': 'Quote request',
+
+        'nav.label': 'Main navigation',
+        'nav.services': 'Services',
+        'nav.apropos': 'About',
+        'nav.preuves': 'Credentials',
+        'nav.contact': 'Contact',
+
+        'accueil.titre': 'Automate the ordinary.<br><em>Unleash the extraordinary.</em>',
+        'accueil.soustitre': 'We identify your time-consuming tasks and integrate artificial intelligence and automation solutions to free up your time and improve your performance.',
+        'bouton.devis': 'Request a quote',
+
+        'services.titre': 'What we do for you',
+        'services.intro': 'Helping businesses save time and simplify their day-to-day work.',
+        's1.titre': 'Automated tasks and emails',
+        's1.texte': 'Automate certain administrative tasks and emails.',
+        's2.titre': 'Online presence',
+        's2.texte': 'Create or improve your online presence.',
+        's3.titre': 'Custom tools',
+        's3.texte': 'Set up tools and automations tailored to your needs.',
+
+        'apropos.titre': 'Our story',
+        'apropos.texte':
+          '<p><strong>NEXXUON LABS was born from a simple conviction: technology should unlock human potential, not replace it.</strong></p>' +
+          '<p>I am Frédéric Botzung, founder of NEXXUON LABS, an artificial intelligence consultant specializing in the digital transformation of businesses.</p>' +
+          '<p>With more than 20 years of experience at a global leader in industrial automation technology in Germany, including several years managing teams, I have gained a practical understanding of the realities on the ground, productivity challenges and the organizational issues businesses face.</p>' +
+          '<p>Throughout my career, I have seen how repetitive tasks, complex processes and lost time can hold back team performance.</p>' +
+          '<p>NEXXUON LABS grew out of this experience, with the ambition of making artificial intelligence accessible, understandable and genuinely useful to businesses of every size.</p>' +
+          '<p><strong>Our mission: to analyze the way you work, identify time-consuming tasks and support you in integrating intelligent, automated solutions tailored to your real needs.</strong></p>' +
+          '<p>Because the future of your business should not be held back by yesterday\'s tasks.</p>',
+        'apropos.approche': 'Our approach',
+        'apropos.complement':
+          '<p><strong>People at the heart of innovation. Artificial intelligence serving performance.</strong></p>' +
+          '<p>At NEXXUON LABS, we believe that every minute saved on a repetitive task is one more opportunity to create, innovate and grow your business.</p>' +
+          '<p>Our approach rests on three pillars: <strong>listen, understand and transform.</strong></p>' +
+          '<p>No unnecessary technology, no complicated solutions: only relevant tools, tailored to your business and designed to deliver concrete results.</p>' +
+          '<p><strong>NEXXUON LABS — Automate the ordinary. Unleash the extraordinary.</strong></p>',
+
+        'preuves.titre': '20 years of hands-on experience. A vision focused on the future.',
+        'preuves.intro':
+          '<p><strong>Innovation takes on its full meaning when it is built on experience.</strong></p>' +
+          '<p>NEXXUON LABS draws on more than 20 years of industrial experience at a global leader in automation technology, along with solid expertise in management and process optimization.</p>' +
+          '<p>This field expertise, combined with a modern approach to artificial intelligence, allows us to tackle business challenges pragmatically: understanding needs, identifying time-consuming tasks and proposing automation solutions suited to each company\'s reality.</p>' +
+          '<p><strong>Our ambition: to turn everyday constraints into opportunities for performance and growth.</strong></p>',
+        'avis.titre': 'Client reviews',
+        'avis.texte': '[Client testimonials coming soon]',
+        'chiffres.titre': 'Key figures',
+        'chiffres.texte': '[Figures to be defined]',
+        'qualifs.titre': 'Our expertise and qualifications',
+        'qualifs.liste':
+          '<li><strong>20+ years of industrial experience</strong><span>Team management, organization and process optimization.</span></li>' +
+          '<li><strong>Artificial intelligence certification — Studeria</strong><span>Specialized training in consulting, deploying AI solutions and automation.</span></li>' +
+          '<li><strong>French-German expertise</strong><span>Bilingual support in French and German.</span></li>' +
+          '<li><strong>Audit &amp; Digital Transformation</strong><span>Process analysis, identification of automation opportunities and strategic support.</span></li>' +
+          '<li><strong>AI &amp; Intelligent Automation</strong><span>Integration of solutions suited to the operational challenges of small and medium-sized businesses.</span></li>',
+
+        'contact.titre': 'Let\'s talk about your project',
+        'contact.intro': 'Write to us to request a quote or more information.',
+        'contact.role': 'Founder | AI Consultant &amp; Digital Transformation Expert',
+        'contact.email': 'Email:',
+        'contact.tel': 'Phone:',
+
+        'reseaux.label': 'Social media',
+        'reseaux.note': '[Account links and WhatsApp number to be defined]',
+        'mentions': '© 2026 NEXXUON LABS · <span class="provisoire">[Legal notice to be defined]</span> · <span class="provisoire">[Privacy policy to be defined]</span>'
+      }
+    };
+
+    // Le français est lu directement dans la page : il reste la seule version à tenir à jour dans le HTML.
+    var meta = document.querySelector('meta[name="description"]');
+    var fr = {
+      'meta.titre': document.title,
+      'meta.description': meta.getAttribute('content'),
+      'mail.sujet': 'Demande de devis'
+    };
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      if (!(el.dataset.i18n in fr)) fr[el.dataset.i18n] = el.innerHTML;
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      fr[el.dataset.i18nAria] = el.getAttribute('aria-label');
+    });
+    TEXTES.fr = fr;
+
+    var boutons = document.querySelectorAll('.langues button');
+    var boutonDevis = document.getElementById('bouton-devis');
+
+    function appliquer(langue) {
+      var t = TEXTES[langue] || fr;
+      function texte(cle) { return cle in t ? t[cle] : fr[cle]; }
+
+      document.querySelectorAll('[data-i18n]').forEach(function (el) { el.innerHTML = texte(el.dataset.i18n); });
+      document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', texte(el.dataset.i18nAria)); });
+      document.documentElement.lang = langue;
+      document.title = texte('meta.titre');
+      meta.setAttribute('content', texte('meta.description'));
+      boutonDevis.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(texte('mail.sujet'));
+      boutons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === langue ? 'true' : 'false'); });
+    }
+
+    boutons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        appliquer(b.dataset.lang);
+        try { localStorage.setItem('nexxuon-langue', b.dataset.lang); } catch (e) {}
+      });
+    });
+
+    // Le visiteur retrouve la langue choisie lors de sa visite précédente ; sinon, le français.
+    var memorisee = null;
+    try { memorisee = localStorage.getItem('nexxuon-langue'); } catch (e) {}
+    if (memorisee && TEXTES[memorisee] && memorisee !== 'fr') appliquer(memorisee);
+  })();
+  </script>
+</body>
+</html>

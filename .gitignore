@@ -1,0 +1,26 @@
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Variables d'environnement
+.env
+.env.*
+
+# Clés, certificats et mots de passe
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+id_rsa*
+id_ed25519*
+*secret*
+*password*
+*motdepasse*
+*mot-de-passe*
+*credentials*
+*token*
+
+# Réglages locaux de Claude Code
+.claude/settings.local.json
